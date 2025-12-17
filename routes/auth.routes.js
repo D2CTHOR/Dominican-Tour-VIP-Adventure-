@@ -4,11 +4,11 @@
 const express = require('express');
 const router = express.Router();
 
-const login = (req, res) => {
+const login = async (req, res) => {
   const authController = require('../controllers/auth.controller');
   const db = req.app.get('db');
   
-  authController.login(req, res, db);
+  await authController.login(req, res, db);
 };
 
 router.post('/login', login);

@@ -21,3 +21,5 @@ const config = {
     return `${window.location.protocol}//${window.location.host}/api`;
   })()
 };
+
+console.log('🔧 Config API:', config.API_URL);

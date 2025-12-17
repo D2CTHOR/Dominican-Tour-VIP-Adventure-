@@ -4,7 +4,7 @@
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 
-const login = (req, res, db) => {
+const login = async (req, res, db) => {
   try {
     const { email, password } = req.body;
 
@@ -19,14 +19,15 @@ const login = (req, res, db) => {
       return res.status(400).json({ message: 'Email inválido' });
     }
 
-    // Buscar usuario en base de datos
-    const user = db
-      .prepare('SELECT * FROM users WHERE email = ?')
-      .get(email);
+    // Buscar usuario en base de datos (PostgreSQL)
+    const result = await db.query('SELECT * FROM users WHERE email = $1', [email]);
 
-    if (!user) {
+    // Si no hay resultados
+    if (!result.rows || result.rows.length === 0) {
       return res.status(401).json({ message: 'Credenciales incorrectas' });
     }
+
+    const user = result.rows[0];
 
     // Comparar contraseña
     const validPassword = bcrypt.compareSync(password, user.password);
@@ -42,6 +43,8 @@ const login = (req, res, db) => {
       { expiresIn: '8h' }
     );
 
+    console.log('✅ Login exitoso para:', email);
+
     res.json({
       message: 'Login exitoso',
       token,
@@ -54,7 +57,7 @@ const login = (req, res, db) => {
     });
 
   } catch (err) {
-    console.error('Error en login:', err);
+    console.error('❌ Error en login:', err);
     res.status(500).json({ message: 'Error interno del servidor' });
   }
 };
