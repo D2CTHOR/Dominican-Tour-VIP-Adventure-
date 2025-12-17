@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dominican Tour VIP Adventure</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <style>
+    /* ===== COMENTARIOS ===== */
+    .comments-section-main {
+      background: linear-gradient(135deg, #f5f7fa 0%, #f0f4ff 100%);
+      padding: 60px 20px;
+      margin: 40px 0;
+    }
+
+    .comments-section-main h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #2c5364;
+      font-size: 32px;
+    }
+
+    .comments-section-main > p {
+      text-align: center;
+      color: #666;
+      margin-bottom: 40px;
+    }
+
+    .comments-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* LISTA DE COMENTARIOS */
+    .comments-list {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      margin-bottom: 40px;
+    }
+
+    .comment-box {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      border-left: 4px solid #2c5364;
+    }
+
+    .comment-name {
+      font-weight: 700;
+      color: #2c5364;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .comment-text {
+      color: #555;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* FORMULARIO */
+    .comment-form {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    }
+
+    .comment-form h3 {
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: #2c5364;
+      font-size: 18px;
+    }
+
+    .comment-message {
+      padding: 12px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      font-size: 13px;
+      display: none;
+      font-weight: 500;
+    }
+
+    .comment-message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+
+    .comment-message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+
+    #commentForm {
+      display: grid;
+      gap: 15px;
+    }
+
+    #commentForm input,
+    #commentForm textarea {
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+    }
+
+    #commentForm input:focus,
+    #commentForm textarea:focus {
+      outline: none;
+      border-color: #2c5364;
+      box-shadow: 0 0 5px rgba(44, 83, 100, 0.2);
+    }
+
+    #commentForm textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .btn-post {
+      background: linear-gradient(135deg, #2c5364 0%, #1a3a4a 100%);
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .btn-post:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(44, 83, 100, 0.3);
+    }
+
+    .btn-post:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .no-comments {
+      text-align: center;
+      color: #999;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header role="banner">
+    <div class="nav-container">
+      <div class="logo">Dominican Tour VIP Adventure</div> 
+      <nav role="navigation">
+        <ul class="nav-menu">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#tours">Tours</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#videos">Videos</a></li>
+          <li><a href="#comments">Comments</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" role="main">
+    <section id="hero" class="hero video-hero">
+      <div class="hero-video-container">
+        <video autoplay loop muted playsinline class="hero-video">
+          <source src="videos/puerto_plata_video.mp4" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+      </div>
+      <div class="hero-content">
+        <h1>Discover Puerto Plata Like a VIP</h1>
+        <p>Private, exclusive, unforgettable tours in the Dominican Republic</p>
+        <a href="#tours" class="btn">Explore Tours</a>
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <div class="about-content">
+        <h2>About Us</h2>
+        <p>We are a team of local professionals passionate about sharing the beauty of Puerto Plata with travelers from all around the world. With years of experience, safe transportation, bilingual guides and a personal VIP touch — your experience with us will be unforgettable.</p>
+      </div>
+    </section>
+
+    <!-- TOURS DINÁMICOS -->
+    <section id="tours" class="tours-section">
+      <h2>Our VIP Tours</h2>
+      <div class="tour-list" id="toursList">
+        <p style="text-align: center; padding: 20px;">Loading tours...</p>
+      </div>
+    </section>
+
+    <section id="social-media-banner" class="social-media-banner">
+      <div class="social-media-content">
+        <h2>Follow Us on Social Media!</h2>
+        <p>Connect with us so you don't miss out on our latest offers and services.</p>
+        <div class="social-links">
+          <a href="https://www.facebook.com/yourpage" target="_blank" rel="noopener noreferrer" class="social-icon facebook">
+            <i class="fab fa-facebook-f"></i> Facebook
+          </a>
+          <a href="https://www.instagram.com/youraccount" target="_blank" rel="noopener noreferrer" class="social-icon instagram">
+            <i class="fab fa-instagram"></i> Instagram
+          </a>
+          <a href="https://www.tiktok.com/@youraccount" target="_blank" rel="noopener noreferrer" class="social-icon tiktok">
+            <i class="fab fa-tiktok"></i> TikTok
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA DINÁMICA -->
+    <section id="gallery" class="gallery-section">
+      <h2>Gallery</h2>
+      <p>Here are some moments from our amazing tours:</p>
+      <div class="gallery-grid" id="galleryGrid">
+        <p style="text-align: center; padding: 20px;">Loading gallery...</p>
+      </div>
+    </section>
+
+    <!-- VIDEOS DINÁMICOS -->
+    <section id="videos" class="videos-section">
+      <h2>Experience Videos</h2>
+      <p>Watch our amazing tours in action:</p>
+      <div class="videos-container" id="videosContainer">
+        <p style="text-align: center; padding: 20px;">Loading videos...</p>
+      </div>
+    </section>
+
+    <!-- ✅ SECCIÓN DE COMENTARIOS - SIMPLE -->
+    <section id="comments" class="comments-section-main">
+      <h2>💬 Guest Comments</h2>
+      <p>What people say about our excursions:</p>
+      
+      <div class="comments-container">
+        <!-- LISTA DE COMENTARIOS -->
+        <div class="comments-list" id="commentsList">
+          <div class="no-comments">Loading comments...</div>
+        </div>
+
+        <!-- FORMULARIO SIMPLE -->
+        <div class="comment-form">
+          <h3>Share Your Experience</h3>
+          <div class="comment-message" id="messageComment"></div>
+          <form id="commentForm" onsubmit="submitComment(event)">
+            <input type="text" id="nameInput" placeholder="Your Name" required>
+            <textarea id="commentInput" placeholder="Tell us about your excursion experience..." required></textarea>
+            <button type="submit" class="btn-post">Post Comment</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <h2>Contact Us</h2>
+      <p>Feel free to reach out via the form below or message us on WhatsApp!</p>
+      <form class="contact-form" method="POST" action="/contact">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <div class="whatsapp-button">
+        <a href="https://wa.me/19175237259" target="_blank" rel="noopener noreferrer">
+          💬 Chat with us on WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p>&copy; 2025 Puerto Plata Dominican Tour VIP. All rights reserved.</p>
+      <div class="footer-contact">
+        <p>📱 WhatsApp: <a href="https://wa.me/19175237259" target="_blank" rel="noopener noreferrer">+1 (917) 523-7259</a></p>
+        <p>📧 Email: <a href="mailto:info@dominicantourvip.com">info@dominicantourvip.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/19175237259" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" width="32" height="32">
+  </a>
+
+  <!-- IMPORTAR CONFIG -->
+  <script src="/config.js"></script>
+
+  <script>
+    async function loadTours() {
+      try {
+        const res = await fetch(`${config.API_URL}/tours`);
+        const tours = await res.json();
+        const container = document.getElementById('toursList');
+        container.innerHTML = '';
+
+        tours.forEach(tour => {
+          const article = document.createElement('article');
+          article.className = 'tour-card';
+          article.innerHTML = `
+            <img src="${tour.image || 'images/placeholder.webp'}" alt="${tour.title}" loading="lazy">
+            <h3>${tour.title}</h3>
+            <p class="description">${tour.description}</p>
+            <p class="price">$${tour.price} <span>per person</span></p>
+            <a href="reserva.html?tour=${encodeURIComponent(tour.title)}" class="btn-reservar">Book Now</a>
+          `;
+          container.appendChild(article);
+        });
+      } catch (err) {
+        console.error('Error:', err);
+      }
+    }
+
+    async function loadGallery() {
+      try {
+        const res = await fetch(`${config.API_URL}/gallery`);
+        const gallery = await res.json();
+        const container = document.getElementById('galleryGrid');
+        container.innerHTML = '';
+
+        gallery.forEach(photo => {
+          const img = document.createElement('img');
+          img.src = photo.image;
+          img.alt = photo.caption || 'Gallery';
+          img.loading = 'lazy';
+          container.appendChild(img);
+        });
+      } catch (err) {
+        console.error('Error:', err);
+      }
+    }
+
+    async function loadVideos() {
+      try {
+        const res = await fetch(`${config.API_URL}/videos`);
+        const videos = await res.json();
+        const container = document.getElementById('videosContainer');
+        container.innerHTML = '';
+
+        videos.forEach(video => {
+          const card = document.createElement('div');
+          card.className = 'video-card';
+          card.innerHTML = `
+            <video controls>
+              <source src="${video.video_url}" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+            <h3>${video.title}</h3>
+            <p>${video.description || 'No description'}</p>
+          `;
+          container.appendChild(card);
+        });
+      } catch (err) {
+        console.error('Error:', err);
+      }
+    }
+
+    // ✅ CARGAR COMENTARIOS - INDEPENDIENTES
+    async function loadComments() {
+      try {
+        const res = await fetch(`${config.API_URL}/comments`);
+        const allComments = await res.json();
+        const container = document.getElementById('commentsList');
+
+        container.innerHTML = '';
+
+        if (!allComments || allComments.length === 0) {
+          container.innerHTML = '<div class="no-comments">No comments yet. Be the first!</div>';
+          return;
+        }
+
+        // Ordenar por más recientes
+        allComments.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+        allComments.forEach(comment => {
+          const div = document.createElement('div');
+          div.className = 'comment-box';
+          div.innerHTML = `
+            <div class="comment-name">👤 ${comment.name}</div>
+            <div class="comment-text">${comment.comment}</div>
+          `;
+          container.appendChild(div);
+        });
+      } catch (err) {
+        console.error('Error:', err);
+      }
+    }
+
+    // ✅ ENVIAR COMENTARIO - INDEPENDIENTE, SIN VIDEO
+    async function submitComment(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('nameInput').value.trim();
+      const comment = document.getElementById('commentInput').value.trim();
+      
+      const button = event.target.querySelector('button');
+      button.disabled = true;
+      button.textContent = 'Posting...';
+
+      try {
+        // Email generado automáticamente
+        const autoEmail = `user-${Date.now()}@viptour.local`;
+
+        const res = await fetch(`${config.API_URL}/comments`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name,
+            email: autoEmail,
+            comment: comment
+          })
+        });
+
+        if (res.ok) {
+          showMessage('✅ Thanks for your comment!', 'success');
+          document.getElementById('commentForm').reset();
+          
+          setTimeout(() => {
+            loadComments();
+          }, 500);
+        } else {
+          const errorData = await res.json();
+          showMessage(`❌ ${errorData.message}`, 'error');
+        }
+      } catch (err) {
+        console.error('Error:', err);
+        showMessage('❌ Connection error', 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Post Comment';
+      }
+    }
+
+    function showMessage(message, type) {
+      const el = document.getElementById('messageComment');
+      el.textContent = message;
+      el.className = `comment-message ${type}`;
+      
+      if (type === 'success') {
+        setTimeout(() => { el.style.display = 'none'; }, 3000);
+      }
+    }
+
+    // INICIALIZAR
+    window.addEventListener('load', () => {
+      loadTours();
+      loadGallery();
+      loadVideos();
+      loadComments();
+    });
+
+    // Recargar cada 30 segundos
+    setInterval(() => {
+      loadTours();
+      loadGallery();
+      loadVideos();
+      loadComments();
+    }, 30000);
+  </script>
+
+</body>
+</html>

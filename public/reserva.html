@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your VIP Tour - Dominican Tour VIP Adventure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f5f5;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .reserva-header {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+    }
+    
+    .hero-reserva {
+      background: white;
+      padding: 40px 20px;
+      text-align: center;
+      margin: 20px 0;
+      border-radius: 10px;
+    }
+    
+    .booking-policy {
+      background: #e3f2fd;
+      padding: 20px;
+      border-radius: 5px;
+      margin-bottom: 30px;
+      border-left: 4px solid #2196f3;
+    }
+    
+    .reserva-form {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .form-messages {
+      margin-bottom: 20px;
+    }
+    
+    .message {
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    
+    .message.error {
+      background: #fee;
+      color: #c33;
+      border: 1px solid #fcc;
+    }
+    
+    .message.success {
+      background: #efe;
+      color: #363;
+      border: 1px solid #cfc;
+    }
+    
+    .form-row {
+      margin-bottom: 20px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 500;
+    }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #2c5364;
+    }
+    
+    .help-text {
+      font-size: 12px;
+      color: #666;
+      margin-top: 5px;
+      display: block;
+    }
+    
+    .form-row-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    .price-calculation {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+    
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #ddd;
+    }
+    
+    .total-row {
+      font-size: 18px;
+      color: #2c5364;
+      border-bottom: none;
+      padding-top: 15px;
+    }
+    
+    .btn-reserva {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    
+    .btn-reserva:hover {
+      transform: translateY(-2px);
+    }
+    
+    .btn-reserva:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .loading {
+      text-align: center;
+      color: #666;
+      padding: 20px;
+    }
+    
+    @media (max-width: 768px) {
+      .form-row-group {
+        grid-template-columns: 1fr;
+      }
+      
+      .container {
+        padding: 10px;
+      }
+      
+      .reserva-form {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="reserva-header">
+    <div class="container">
+      <a href="index.html" class="logo">Dominican Tour VIP</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-reserva">
+      <div class="hero-content">
+        <h1>Book Your VIP Tour</h1>
+        <p>Secure your spot now. Fill out your details and we'll take care of the rest.</p>
+      </div>
+    </section>
+
+    <section class="form-section">
+      <div class="container">
+        
+        <div class="booking-policy">
+          <h3>🚢 Special for Cruise Passengers</h3>
+          <p><strong>✓ Guaranteed return to ship 1 hour before departure</strong></p>
+          <p>✓ Free pickup from Amber Cove & Taíno Bay ✓ Professional bilingual guides ✓ All entrance fees included</p>
+        </div>
+        
+        <form id="reservaForm" class="reserva-form" method="POST">
+          
+          <div id="form-messages" class="form-messages"></div>
+          
+          <div class="form-row">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-row">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+          </div>
+
+          <div class="form-row">
+            <label for="phone">WhatsApp Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 809 000 0000" required>
+            <span class="help-text">Include country code (e.g., +1 for US/DR)</span>
+          </div>
+
+          <!-- ✅ TOURS DINÁMICOS DESDE LA BD -->
+          <div class="form-row">
+            <label for="tour">Selected Tour *</label>
+            <select id="tour" name="tour" required>
+              <option value="">Cargando tours...</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="date">Preferred Date *</label>
+            <input type="text" id="date" name="date" placeholder="Click to select date" required readonly>
+            <span class="help-text">Tours available Monday-Saturday</span>
+          </div>
+
+          <div class="form-row-group">
+            <div class="form-row">
+              <label for="adults">Adults *</label>
+              <input type="number" id="adults" name="adults" value="1" min="1" max="20" required>
+            </div>
+
+            <div class="form-row">
+              <label for="children">Children (0-12 years)</label>
+              <input type="number" id="children" name="children" value="0" min="0" max="15">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="cruise-info">Cruise Information</label>
+            <select id="cruise-info" name="cruise_info">
+              <option value="">Select your cruise line (optional)</option>
+              <option value="Carnival Cruise Line">Carnival Cruise Line</option>
+              <option value="Royal Caribbean">Royal Caribbean</option>
+              <option value="Norwegian Cruise Line">Norwegian Cruise Line</option>
+              <option value="MSC Cruises">MSC Cruises</option>
+              <option value="Celebrity Cruises">Celebrity Cruises</option>
+              <option value="Princess Cruises">Princess Cruises</option>
+              <option value="Other">Other Cruise Line</option>
+              <option value="Not on cruise">Not on a cruise</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="pickup">Hotel or Pickup Location</label>
+            <input type="text" id="pickup" name="pickup" placeholder="Hotel name or address">
+          </div>
+
+          <div class="form-row">
+            <label for="message">Additional Notes</label>
+            <textarea id="message" name="message" placeholder="Any special requests, dietary restrictions, or questions?" rows="4"></textarea>
+          </div>
+
+          <div class="form-row" style="display: flex; align-items: center;">
+            <input type="checkbox" id="terms" name="terms" required style="width: auto; margin-right: 10px;">
+            <label for="terms" style="margin: 0;">
+              I agree to the Terms and Conditions *
+            </label>
+          </div>
+
+          <!-- ✅ PRECIO DINÁMICO -->
+          <div class="price-calculation" id="price-display" style="display: none;">
+            <h3>Tour Summary</h3>
+            <div class="price-row">
+              <span>Tour:</span>
+              <span id="selected-tour-display">-</span>
+            </div>
+            <div class="price-row">
+              <span>Adults:</span>
+              <span id="adults-display">-</span>
+            </div>
+            <div class="price-row" id="children-price-row" style="display: none;">
+              <span>Children:</span>
+              <span id="children-display">-</span>
+            </div>
+            <div class="price-row total-row">
+              <span><strong>Total:</strong></span>
+              <span><strong>$<span id="total-price">0</span> USD</strong></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-reserva">
+            <span class="btn-text">Continue to Payment</span>
+            <span class="btn-loading" style="display: none;">Processing...</span>
+          </button>
+          
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ✅ IMPORTAR CONFIG -->
+  <script src="/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  
+  <script>
+    let tourPrices = {}; // Se cargará dinámicamente desde la BD
+
+    async function loadToursFromAPI() {
+      try {
+        const res = await fetch(`${config.API_URL}/tours`);
+        const tours = await res.json();
+        const tourSelect = document.getElementById('tour');
+        
+        tourSelect.innerHTML = '<option value="">Select a tour</option>';
+        tourPrices = {};
+
+        tours.forEach(tour => {
+          const option = document.createElement('option');
+          option.value = tour.title;
+          option.textContent = `${tour.title} - $${tour.price} per person`;
+          tourSelect.appendChild(option);
+          
+          // Guardar precio en objeto
+          tourPrices[tour.title] = tour.price;
+        });
+
+        console.log('✅ Tours cargados dinámicamente:', tourPrices);
+      } catch (err) {
+        console.error('Error cargando tours:', err);
+        const tourSelect = document.getElementById('tour');
+        tourSelect.innerHTML = '<option value="">Error al cargar tours</option>';
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById('reservaForm');
+      const tourSelect = document.getElementById('tour');
+      const dateInput = document.getElementById('date');
+      const adultsInput = document.getElementById('adults');
+      const childrenInput = document.getElementById('children');
+      const submitBtn = form.querySelector('.btn-reserva');
+      const messagesDiv = document.getElementById('form-messages');
+
+      // ✅ CARGAR TOURS DINÁMICAMENTE
+      loadToursFromAPI();
+
+      // Initialize Flatpickr
+      flatpickr("#date", {
+        dateFormat: "Y-m-d",
+        minDate: "today",
+        maxDate: new Date().fp_incr(365),
+        disable: [
+          function(date) {
+            return (date.getDay() === 0); // Disable Sundays
+          }
+        ]
+      });
+      
+      // ✅ CARGAR TOUR DESDE URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const selectedTour = urlParams.get('tour');
+      if (selectedTour) {
+        tourSelect.value = decodeURIComponent(selectedTour);
+        updatePriceCalculation();
+      }
+
+      // ✅ ACTUALIZAR PRECIO DINÁMICO
+      function updatePriceCalculation() {
+        const selectedTour = tourSelect.value;
+        const adults = parseInt(adultsInput.value) || 0;
+        const children = parseInt(childrenInput.value) || 0;
+        
+        if (selectedTour && adults > 0 && tourPrices[selectedTour]) {
+          const basePrice = tourPrices[selectedTour];
+          const childPrice = Math.round(basePrice * 0.7);
+          const total = (adults * basePrice) + (children * childPrice);
+          
+          document.getElementById('selected-tour-display').textContent = selectedTour;
+          document.getElementById('adults-display').textContent = `${adults} x $${basePrice}`;
+          
+          const childrenRow = document.getElementById('children-price-row');
+          if (children > 0) {
+            document.getElementById('children-display').textContent = `${children} x $${childPrice}`;
+            childrenRow.style.display = 'flex';
+          } else {
+            childrenRow.style.display = 'none';
+          }
+          
+          document.getElementById('total-price').textContent = total;
+          document.getElementById('price-display').style.display = 'block';
+        } else {
+          document.getElementById('price-display').style.display = 'none';
+        }
+      }
+
+      tourSelect.addEventListener('change', updatePriceCalculation);
+      adultsInput.addEventListener('input', updatePriceCalculation);
+      childrenInput.addEventListener('input', updatePriceCalculation);
+
+      // ✅ ENVÍO DE FORMULARIO - GUARDAR EN BD
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Validación
+        if (!form.checkValidity()) {
+          showMessage('Please fill in all required fields', 'error');
+          return;
+        }
+        
+        if (!dateInput.value) {
+          showMessage('Please select a date for your tour', 'error');
+          dateInput.focus();
+          return;
+        }
+
+        // Show loading
+        submitBtn.disabled = true;
+        submitBtn.querySelector('.btn-text').style.display = 'none';
+        submitBtn.querySelector('.btn-loading').style.display = 'inline';
+
+        // Preparar datos
+        const selectedTour = tourSelect.value;
+        const adults = parseInt(adultsInput.value) || 0;
+        const children = parseInt(childrenInput.value) || 0;
+        const basePrice = tourPrices[selectedTour] || 0;
+        const childPrice = Math.round(basePrice * 0.7);
+        const totalAmount = (adults * basePrice) + (children * childPrice);
+        
+        const bookingData = {
+          customer_name: document.getElementById('name').value.trim(),
+          customer_email: document.getElementById('email').value.trim(),
+          customer_phone: document.getElementById('phone').value.trim(),
+          tour_name: selectedTour,
+          tour_date: dateInput.value,
+          adults: adults,
+          children: children,
+          pickup_location: document.getElementById('pickup').value.trim() || 'To be determined',
+          cruise_line: document.getElementById('cruise-info').value || 'Not specified',
+          special_requests: document.getElementById('message').value.trim() || null,
+          total_amount: totalAmount
+        };
+
+        console.log('📦 Booking data a guardar:', bookingData);
+        
+        // ✅ GUARDAR EN BD
+        saveReservaToDB(bookingData);
+      });
+
+      // ✅ FUNCIÓN PARA GUARDAR EN BD
+      async function saveReservaToDB(bookingData) {
+        try {
+          const res = await fetch(`${config.API_URL}/reservas`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bookingData)
+          });
+
+          const result = await res.json();
+          console.log('Response:', result);
+
+          if (res.ok) {
+            showMessage('✅ Booking saved! Redirecting to payment...', 'success');
+            
+            // Guardar datos en sessionStorage para recuperar en payment.html
+            sessionStorage.setItem('bookingData', JSON.stringify(bookingData));
+            
+            // Redireccionar a payment.html
+            setTimeout(() => {
+              window.location.href = 'payment.html';
+            }, 1500);
+          } else {
+            showMessage(`❌ ${result.message || 'Error saving booking'}`, 'error');
+            submitBtn.disabled = false;
+            submitBtn.querySelector('.btn-text').style.display = 'inline';
+            submitBtn.querySelector('.btn-loading').style.display = 'none';
+          }
+        } catch (err) {
+          console.error('Error:', err);
+          showMessage('❌ Connection error. Please try again.', 'error');
+          submitBtn.disabled = false;
+          submitBtn.querySelector('.btn-text').style.display = 'inline';
+          submitBtn.querySelector('.btn-loading').style.display = 'none';
+        }
+      }
+
+      function showMessage(message, type = 'info') {
+        messagesDiv.innerHTML = `<div class="message ${type}">${message}</div>`;
+        messagesDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        if (type !== 'error') {
+          setTimeout(() => {
+            messagesDiv.innerHTML = '';
+          }, 5000);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

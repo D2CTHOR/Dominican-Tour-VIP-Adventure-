@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Dominican Tour VIP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f7fa;
+      color: #333;
+    }
+
+    /* ============= HEADER ============= */
+    .header {
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .user-info {
+      text-align: right;
+    }
+
+    .user-info p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .user-info strong {
+      display: block;
+      font-size: 16px;
+    }
+
+    .btn-logout {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .btn-logout:hover {
+      background: #c0392b;
+    }
+
+    /* ============= CONTAINER ============= */
+    .container {
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* ============= TABS ============= */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #ddd;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      padding: 15px 25px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      color: #666;
+      border-bottom: 3px solid transparent;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: #2c5364;
+      border-bottom-color: #2c5364;
+    }
+
+    .tab-btn:hover {
+      color: #2c5364;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ============= FORMULARIOS ============= */
+    .form-section {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+    }
+
+    .form-section h2 {
+      margin-bottom: 20px;
+      color: #2c5364;
+      font-size: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #2c5364;
+      box-shadow: 0 0 5px rgba(44, 83, 100, 0.2);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .btn {
+      background: #2c5364;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 500;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    .btn:hover {
+      background: #1a3a4a;
+    }
+
+    .btn-secondary {
+      background: #95a5a6;
+    }
+
+    .btn-secondary:hover {
+      background: #7f8c8d;
+    }
+
+    .btn-danger {
+      background: #e74c3c;
+    }
+
+    .btn-danger:hover {
+      background: #c0392b;
+    }
+
+    .btn-success {
+      background: #27ae60;
+    }
+
+    .btn-success:hover {
+      background: #229954;
+    }
+
+    .btn-small {
+      padding: 8px 15px;
+      font-size: 13px;
+      width: auto;
+    }
+
+    /* ============= TABLAS ============= */
+    .table-container {
+      overflow-x: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table thead {
+      background: #f8f9fa;
+      border-bottom: 2px solid #ddd;
+    }
+
+    table th {
+      padding: 15px;
+      text-align: left;
+      font-weight: 600;
+      color: #333;
+      font-size: 13px;
+    }
+
+    table td {
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+      font-size: 13px;
+    }
+
+    table tr:hover {
+      background: #f8f9fa;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .status-confirmed {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status-completed {
+      background: #d1ecf1;
+      color: #0c5460;
+    }
+
+    /* ============= CARDS ============= */
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+
+    /* ============= ALERTAS ============= */
+    .alert {
+      padding: 15px 20px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .alert-danger {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    /* ============= MODAL ============= */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 15px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #999;
+    }
+
+    /* ============= RESPONSIVE ============= */
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+
+      .header-right {
+        justify-content: center;
+        width: 100%;
+      }
+
+      table {
+        font-size: 12px;
+      }
+
+      table th, table td {
+        padding: 10px;
+      }
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+
+    .loading.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <h1>🎯 Admin Dashboard</h1>
+    <div class="header-right">
+      <div class="user-info">
+        <p>Bienvenido,</p>
+        <strong id="userName">Admin</strong>
+      </div>
+      <button class="btn-logout" onclick="logout()">Salir</button>
+    </div>
+  </header>
+
+  <!-- CONTAINER -->
+  <div class="container">
+
+    <!-- ALERTAS -->
+    <div class="alert alert-success" id="alertSuccess"></div>
+    <div class="alert alert-danger" id="alertError"></div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tours')">🧳 Tours</button>
+      <button class="tab-btn" onclick="switchTab('reservas')">📅 Reservas</button>
+      <button class="tab-btn" onclick="switchTab('gallery')">🖼️ Galería</button>
+      <button class="tab-btn" onclick="switchTab('videos')">🎥 Videos</button>
+      <button class="tab-btn" onclick="switchTab('comments')">💬 Comentarios</button>
+    </div>
+
+    <!-- ============= TAB: TOURS ============= -->
+    <div id="tours" class="tab-content active">
+      <div class="form-section">
+        <h2>➕ Crear Nuevo Tour</h2>
+        <form id="tourForm" onsubmit="createTour(event)">
+          <div class="form-group">
+            <label>Título</label>
+            <input type="text" id="tourTitle" required>
+          </div>
+          <div class="form-group">
+            <label>Descripción</label>
+            <textarea id="tourDescription" required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Precio (USD)</label>
+              <input type="number" id="tourPrice" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label>Foto</label>
+              <input type="file" id="tourImage" accept="image/*">
+            </div>
+          </div>
+          <button type="submit" class="btn">Crear Tour</button>
+        </form>
+      </div>
+
+      <div class="table-container">
+        <h2>📋 Tours Existentes</h2>
+        <div id="loadingTours" class="loading show">Cargando tours...</div>
+        <table id="toursTable">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Precio</th>
+              <th>Foto</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="toursList"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============= TAB: RESERVAS ============= -->
+    <div id="reservas" class="tab-content">
+      <div class="table-container">
+        <h2>📅 Todas las Reservas</h2>
+        <div id="loadingReservas" class="loading show">Cargando reservas...</div>
+        <table id="reservasTable">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Email</th>
+              <th>Tour</th>
+              <th>Fecha</th>
+              <th>Personas</th>
+              <th>Total</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="reservasList"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============= TAB: GALERÍA ============= -->
+    <div id="gallery" class="tab-content">
+      <div class="form-section">
+        <h2>📸 Subir Foto a Galería</h2>
+        <form id="galleryForm" onsubmit="uploadGalleryPhoto(event)">
+          <div class="form-group">
+            <label>Foto</label>
+            <input type="file" id="galleryImage" accept="image/*" required>
+          </div>
+          <div class="form-group">
+            <label>Descripción (opcional)</label>
+            <input type="text" id="galleryCaption">
+          </div>
+          <button type="submit" class="btn">Subir Foto</button>
+        </form>
+      </div>
+
+      <div class="table-container">
+        <h2>🎨 Fotos de Galería</h2>
+        <div id="loadingGallery" class="loading show">Cargando galería...</div>
+        <div id="galleryGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;"></div>
+      </div>
+    </div>
+
+    <!-- ============= TAB: VIDEOS ============= -->
+    <div id="videos" class="tab-content">
+      <div class="form-section">
+        <h2>🎬 Subir Video</h2>
+        <form id="videoForm" onsubmit="uploadVideo(event)">
+          <div class="form-group">
+            <label>Título</label>
+            <input type="text" id="videoTitle" required>
+          </div>
+          <div class="form-group">
+            <label>Descripción</label>
+            <textarea id="videoDescription"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Video</label>
+            <input type="file" id="videoFile" accept="video/*" required>
+          </div>
+          <button type="submit" class="btn">Subir Video</button>
+        </form>
+      </div>
+
+      <div class="table-container">
+        <h2>📹 Videos</h2>
+        <div id="loadingVideos" class="loading show">Cargando videos...</div>
+        <table id="videosTable">
+          <thead>
+            <tr>
+              <th>Título</th>
+              <th>Descripción</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="videosList"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============= TAB: COMENTARIOS ============= -->
+    <div id="comments" class="tab-content">
+      <div class="form-section">
+        <h2>💬 Comentarios de Clientes</h2>
+        <div id="loadingComments" class="loading show">Cargando comentarios...</div>
+        <div id="commentsList" style="display: grid; gap: 20px;"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL EDITAR TOUR -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>✏️ Editar Tour</h2>
+        <button class="close-modal" onclick="closeModal()">&times;</button>
+      </div>
+      <form id="editTourForm" onsubmit="updateTour(event)">
+        <input type="hidden" id="editTourId">
+        <div class="form-group">
+          <label>Título</label>
+          <input type="text" id="editTourTitle" required>
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="editTourDescription" required></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Precio (USD)</label>
+            <input type="number" id="editTourPrice" step="0.01" required>
+          </div>
+          <div class="form-group">
+            <label>Nueva Foto (opcional)</label>
+            <input type="file" id="editTourImage" accept="image/*">
+          </div>
+        </div>
+        <button type="submit" class="btn">Guardar Cambios</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ✅ IMPORTAR CONFIG PARA PRODUCCIÓN -->
+  <script src="/config.js"></script>
+
+  <script>
+    // ✅ USAR config.API_URL
+    const API_URL = config.API_URL;
+    let token = localStorage.getItem('token');
+
+    // ============= VERIFICAR TOKEN ============= 
+    function checkAuth() {
+      if (!token) {
+        window.location.href = '/login.html';
+      }
+    }
+
+    // ============= INICIALIZAR ============= 
+    window.addEventListener('load', () => {
+      checkAuth();
+      loadTours();
+      loadReservas();
+      loadGallery();
+      loadVideos();
+      loadComments();
+      
+      const userStr = localStorage.getItem('user');
+      if (userStr) {
+        const user = JSON.parse(userStr);
+        document.getElementById('userName').textContent = user.name || 'Admin';
+      }
+    });
+
+    // ============= FUNCIONES DE TABS ============= 
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      document.getElementById(tabName).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // ============= ALERTAS ============= 
+    function showSuccess(msg) {
+      const alert = document.getElementById('alertSuccess');
+      alert.textContent = msg;
+      alert.classList.add('show');
+      setTimeout(() => alert.classList.remove('show'), 3000);
+    }
+
+    function showError(msg) {
+      const alert = document.getElementById('alertError');
+      alert.textContent = msg;
+      alert.classList.add('show');
+      setTimeout(() => alert.classList.remove('show'), 3000);
+    }
+
+    // ============= TOURS ============= 
+    async function loadTours() {
+      try {
+        const res = await fetch(`${API_URL}/tours`);
+        const tours = await res.json();
+        const tbody = document.getElementById('toursList');
+        tbody.innerHTML = '';
+
+        tours.forEach(tour => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${tour.title}</td>
+            <td>$${tour.price}</td>
+            <td>${tour.image ? `<img src="${tour.image}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">` : 'Sin foto'}</td>
+            <td>
+              <div class="action-btns">
+                <button class="btn btn-secondary btn-small" onclick="openEditModal(${tour.id})">Editar</button>
+                <button class="btn btn-danger btn-small" onclick="deleteTour(${tour.id})">Eliminar</button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(row);
+        });
+
+        document.getElementById('loadingTours').classList.remove('show');
+      } catch (err) {
+        showError('Error al cargar tours');
+        console.error(err);
+      }
+    }
+
+    async function createTour(e) {
+      e.preventDefault();
+      const formData = new FormData();
+      formData.append('title', document.getElementById('tourTitle').value);
+      formData.append('description', document.getElementById('tourDescription').value);
+      formData.append('price', document.getElementById('tourPrice').value);
+      
+      const imageFile = document.getElementById('tourImage').files[0];
+      if (imageFile) {
+        formData.append('image', imageFile);
+      }
+
+      try {
+        const res = await fetch(`${API_URL}/tours`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` },
+          body: formData
+        });
+
+        if (res.ok) {
+          showSuccess('Tour creado correctamente');
+          document.getElementById('tourForm').reset();
+          loadTours();
+        } else {
+          showError('Error al crear tour');
+        }
+      } catch (err) {
+        showError('Error de conexión');
+      }
+    }
+
+    async function openEditModal(tourId) {
+      const res = await fetch(`${API_URL}/tours/${tourId}`);
+      const tour = await res.json();
+
+      document.getElementById('editTourId').value = tour.id;
+      document.getElementById('editTourTitle').value = tour.title;
+      document.getElementById('editTourDescription').value = tour.description;
+      document.getElementById('editTourPrice').value = tour.price;
+
+      document.getElementById('editModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('editModal').classList.remove('show');
+    }
+
+    async function updateTour(e) {
+      e.preventDefault();
+      const tourId = document.getElementById('editTourId').value;
+      const formData = new FormData();
+      formData.append('title', document.getElementById('editTourTitle').value);
+      formData.append('description', document.getElementById('editTourDescription').value);
+      formData.append('price', document.getElementById('editTourPrice').value);
+
+      const imageFile = document.getElementById('editTourImage').files[0];
+      if (imageFile) {
+        formData.append('image', imageFile);
+      }
+
+      try {
+        const res = await fetch(`${API_URL}/tours/${tourId}`, {
+          method: 'PUT',
+          headers: { 'Authorization': `Bearer ${token}` },
+          body: formData
+        });
+
+        if (res.ok) {
+          showSuccess('Tour actualizado correctamente');
+          closeModal();
+          loadTours();
+        } else {
+          showError('Error al actualizar tour');
+        }
+      } catch (err) {
+        showError('Error de conexión');
+      }
+    }
+
+    async function deleteTour(tourId) {
+      if (confirm('¿Está seguro de eliminar este tour?')) {
+        try {
+          const res = await fetch(`${API_URL}/tours/${tourId}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+
+          if (res.ok) {
+            showSuccess('Tour eliminado correctamente');
+            loadTours();
+          } else {
+            showError('Error al eliminar tour');
+          }
+        } catch (err) {
+          showError('Error de conexión');
+        }
+      }
+    }
+
+    // ============= RESERVAS ============= 
+    async function loadReservas() {
+      try {
+        const res = await fetch(`${API_URL}/reservas`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const reservas = await res.json();
+        const tbody = document.getElementById('reservasList');
+        tbody.innerHTML = '';
+
+        if (!reservas || reservas.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; color: #999;">No hay reservas aún</td></tr>';
+          document.getElementById('loadingReservas').classList.remove('show');
+          return;
+        }
+
+        reservas.forEach(reserva => {
+          const row = document.createElement('tr');
+          const personas = reserva.adults + reserva.children;
+          const statusClass = `status-${reserva.booking_status || 'pending'}`;
+          
+          row.innerHTML = `
+            <td>${reserva.customer_name}</td>
+            <td>${reserva.customer_email}</td>
+            <td>${reserva.tour_name}</td>
+            <td>${reserva.tour_date}</td>
+            <td>${personas} (${reserva.adults}A, ${reserva.children}N)</td>
+            <td>$${reserva.total_amount}</td>
+            <td><span class="status-badge ${statusClass}">${reserva.booking_status || 'pending'}</span></td>
+            <td>
+              <div class="action-btns">
+                <button class="btn btn-success btn-small" onclick="updateReservaStatus(${reserva.id}, 'confirmed')">Confirmar</button>
+                <button class="btn btn-danger btn-small" onclick="deleteReserva(${reserva.id})">Eliminar</button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(row);
+        });
+
+        document.getElementById('loadingReservas').classList.remove('show');
+      } catch (err) {
+        showError('Error al cargar reservas');
+        console.error(err);
+      }
+    }
+
+    async function updateReservaStatus(reservaId, status) {
+      try {
+        const res = await fetch(`${API_URL}/reservas/${reservaId}`, {
+          method: 'PUT',
+          headers: { 
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ booking_status: status })
+        });
+
+        if (res.ok) {
+          showSuccess(`Reserva ${status === 'confirmed' ? 'confirmada' : 'actualizada'}`);
+          loadReservas();
+        } else {
+          showError('Error al actualizar reserva');
+        }
+      } catch (err) {
+        showError('Error de conexión');
+      }
+    }
+
+    async function deleteReserva(reservaId) {
+      if (confirm('¿Está seguro de eliminar esta reserva?')) {
+        try {
+          const res = await fetch(`${API_URL}/reservas/${reservaId}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+
+          if (res.ok) {
+            showSuccess('Reserva eliminada correctamente');
+            loadReservas();
+          } else {
+            showError('Error al eliminar reserva');
+          }
+        } catch (err) {
+          showError('Error de conexión');
+        }
+      }
+    }
+
+    // ============= GALERÍA ============= 
+    async function loadGallery() {
+      try {
+        const res = await fetch(`${API_URL}/gallery`);
+        const gallery = await res.json();
+        const grid = document.getElementById('galleryGrid');
+        grid.innerHTML = '';
+
+        gallery.forEach(photo => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <img src="${photo.image}" class="card-image" alt="Galería">
+            <p>${photo.caption || 'Sin descripción'}</p>
+            <button class="btn btn-danger btn-small" onclick="deleteGalleryPhoto(${photo.id})">Eliminar</button>
+          `;
+          grid.appendChild(card);
+        });
+
+        document.getElementById('loadingGallery').classList.remove('show');
+      } catch (err) {
+        showError('Error al cargar galería');
+      }
+    }
+
+    async function uploadGalleryPhoto(e) {
+      e.preventDefault();
+      const formData = new FormData();
+      formData.append('image', document.getElementById('galleryImage').files[0]);
+      formData.append('caption', document.getElementById('galleryCaption').value);
+
+      try {
+        const res = await fetch(`${API_URL}/gallery`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` },
+          body: formData
+        });
+
+        if (res.ok) {
+          showSuccess('Foto subida correctamente');
+          document.getElementById('galleryForm').reset();
+          loadGallery();
+        } else {
+          showError('Error al subir foto');
+        }
+      } catch (err) {
+        showError('Error de conexión');
+      }
+    }
+
+    async function deleteGalleryPhoto(photoId) {
+      if (confirm('¿Está seguro de eliminar esta foto?')) {
+        try {
+          const res = await fetch(`${API_URL}/gallery/${photoId}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+
+          if (res.ok) {
+            showSuccess('Foto eliminada correctamente');
+            loadGallery();
+          } else {
+            showError('Error al eliminar foto');
+          }
+        } catch (err) {
+          showError('Error de conexión');
+        }
+      }
+    }
+
+    // ============= VIDEOS ============= 
+    async function loadVideos() {
+      try {
+        const res = await fetch(`${API_URL}/videos`);
+        const videos = await res.json();
+        const tbody = document.getElementById('videosList');
+        tbody.innerHTML = '';
+
+        videos.forEach(video => {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${video.title}</td>
+            <td>${video.description || 'Sin descripción'}</td>
+            <td>
+              <div class="action-btns">
+                <button class="btn btn-danger btn-small" onclick="deleteVideo(${video.id})">Eliminar</button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(row);
+        });
+
+        document.getElementById('loadingVideos').classList.remove('show');
+      } catch (err) {
+        showError('Error al cargar videos');
+      }
+    }
+
+    async function uploadVideo(e) {
+      e.preventDefault();
+      const formData = new FormData();
+      formData.append('title', document.getElementById('videoTitle').value);
+      formData.append('description', document.getElementById('videoDescription').value);
+      formData.append('video', document.getElementById('videoFile').files[0]);
+
+      try {
+        const res = await fetch(`${API_URL}/videos`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` },
+          body: formData
+        });
+
+        if (res.ok) {
+          showSuccess('Video subido correctamente');
+          document.getElementById('videoForm').reset();
+          loadVideos();
+        } else {
+          showError('Error al subir video');
+        }
+      } catch (err) {
+        showError('Error de conexión');
+      }
+    }
+
+    async function deleteVideo(videoId) {
+      if (confirm('¿Está seguro de eliminar este video?')) {
+        try {
+          const res = await fetch(`${API_URL}/videos/${videoId}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+
+          if (res.ok) {
+            showSuccess('Video eliminado correctamente');
+            loadVideos();
+          } else {
+            showError('Error al eliminar video');
+          }
+        } catch (err) {
+          showError('Error de conexión');
+        }
+      }
+    }
+
+    // ============= COMENTARIOS ============= 
+    async function loadComments() {
+      try {
+        const res = await fetch(`${API_URL}/comments`);
+        const allComments = await res.json();
+        const commentsDiv = document.getElementById('commentsList');
+        commentsDiv.innerHTML = '';
+
+        if (!allComments || allComments.length === 0) {
+          commentsDiv.innerHTML = '<p style="text-align: center; color: #999;">No hay comentarios aún</p>';
+          document.getElementById('loadingComments').classList.remove('show');
+          return;
+        }
+
+        allComments.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+        allComments.forEach(comment => {
+          const commentCard = document.createElement('div');
+          commentCard.className = 'card';
+          commentCard.style.cssText = 'border-left: 4px solid #2c5364; padding: 20px;';
+          commentCard.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: start;">
+              <div style="flex: 1;">
+                <h3 style="margin: 0 0 10px 0; color: #2c5364;">👤 ${comment.name}</h3>
+                <p style="margin: 0 0 10px 0; color: #666; line-height: 1.6;">"${comment.comment}"</p>
+                <p style="margin: 0; font-size: 12px; color: #999;">
+                  📅 ${new Date(comment.created_at).toLocaleDateString('es-ES')}
+                </p>
+              </div>
+            </div>
+            <button class="btn btn-danger btn-small" onclick="deleteComment(${comment.id})" style="margin-top: 15px;">🗑️ Eliminar</button>
+          `;
+          commentsDiv.appendChild(commentCard);
+        });
+
+        document.getElementById('loadingComments').classList.remove('show');
+      } catch (err) {
+        showError('Error al cargar comentarios');
+        console.error(err);
+      }
+    }
+
+    async function deleteComment(commentId) {
+      if (confirm('¿Está seguro de eliminar este comentario?')) {
+        try {
+          const res = await fetch(`${API_URL}/comments/${commentId}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+
+          if (res.ok) {
+            showSuccess('Comentario eliminado correctamente');
+            loadComments();
+          } else {
+            showError('Error al eliminar comentario');
+          }
+        } catch (err) {
+          showError('Error de conexión');
+        }
+      }
+    }
+
+    // ============= LOGOUT ============= 
+    function logout() {
+      if (confirm('¿Está seguro de salir?')) {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = '/login.html';
+      }
+    }
+  </script>
+
+</body>
+</html>

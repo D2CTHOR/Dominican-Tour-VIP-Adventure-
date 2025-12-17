@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login Admin | Turismo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-box {
+      background: #fff;
+      padding: 30px;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 10px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      background: #2c5364;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    .login-box button:hover {
+      background: #203a43;
+    }
+
+    .login-box button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .error {
+      color: red;
+      text-align: center;
+      margin-top: 10px;
+      display: none;
+      font-size: 14px;
+    }
+
+    .success {
+      color: green;
+      text-align: center;
+      margin-top: 10px;
+      display: none;
+      font-size: 14px;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #2c5364;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>👤 Admin Login</h2>
+
+    <input type="email" id="email" placeholder="Correo" />
+    <input type="password" id="password" placeholder="Contraseña" />
+
+    <button id="loginBtn" onclick="login()">Ingresar</button>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+    </div>
+    <p class="error" id="error"></p>
+    <p class="success" id="success"></p>
+  </div>
+
+  <!-- ✅ IMPORTAR SEGURIDAD Y CONFIG -->
+  <script src="/config.js"></script>
+  <script src="/rate-limit.js"></script>
+
+  <script>
+    // ✅ USAR config.API_URL en lugar de hardcodear
+    
+    // Verificar si está bloqueado por rate limit
+    function checkRateLimit() {
+      if (RateLimit.isLocked()) {
+        const waitTime = RateLimit.getWaitTime();
+        document.getElementById('loginBtn').disabled = true;
+        document.getElementById('error').textContent = `Demasiados intentos fallidos. Intenta de nuevo en ${waitTime} minuto(s)`;
+        document.getElementById('error').style.display = 'block';
+        return true;
+      }
+      return false;
+    }
+    
+    // Verificar bloqueo al cargar la página
+    window.addEventListener('load', () => {
+      checkRateLimit();
+    });
+    
+    async function login() {
+      // Verificar rate limit
+      if (checkRateLimit()) {
+        return;
+      }
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const error = document.getElementById('error');
+      const success = document.getElementById('success');
+      const loading = document.getElementById('loading');
+      const btn = document.getElementById('loginBtn');
+
+      error.style.display = 'none';
+      success.style.display = 'none';
+
+      if (!email || !password) {
+        error.textContent = 'Completa todos los campos';
+        error.style.display = 'block';
+        return;
+      }
+
+      // Validar email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        error.textContent = 'Email inválido';
+        error.style.display = 'block';
+        return;
+      }
+
+      loading.style.display = 'block';
+      btn.disabled = true;
+
+      try {
+        // ✅ USAR config.API_URL
+        const response = await fetch(`${config.API_URL}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          // ❌ Login fallido - registrar intento
+          const attempts = RateLimit.recordFailedAttempt();
+          error.textContent = data.message || 'Error de login';
+          error.style.display = 'block';
+          loading.style.display = 'none';
+          btn.disabled = false;
+          
+          // Mostrar advertencia si quedan pocos intentos
+          if (attempts >= 3) {
+            error.textContent += ` (${RateLimit.maxAttempts - attempts} intentos restantes)`;
+          }
+          
+          return;
+        }
+
+        // ✅ Login exitoso - limpiar intentos fallidos
+        RateLimit.reset();
+
+        // ✅ Guardar token
+        localStorage.setItem('token', data.token);
+
+        // ✅ Guardar datos del usuario
+        localStorage.setItem('user', JSON.stringify(data.user));
+
+        // ✅ Mostrar mensaje de éxito
+        success.textContent = 'Login exitoso... Redirigiendo al dashboard';
+        success.style.display = 'block';
+
+        // ✅ Ir al dashboard después de 1 segundo
+        setTimeout(() => {
+          window.location.href = '/admin/dashboard.html';
+        }, 1000);
+
+      } catch (err) {
+        error.textContent = 'Error de conexión con el servidor';
+        error.style.display = 'block';
+        console.error(err);
+        loading.style.display = 'none';
+        btn.disabled = false;
+      }
+    }
+
+    // Permitir login con Enter
+    document.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        login();
+      }
+    });
+  </script>
+
+</body>
+</html>

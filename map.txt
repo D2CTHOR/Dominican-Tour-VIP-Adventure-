@@ -1,0 +1,19 @@
+0-TURISMO/
+│
+├── server.js
+├── package.json
+├── database.db
+│
+├── /public              👈 CLIENTES
+│   ├── index.html
+│   ├── css/
+│   │   └── style.css
+│   └── js/
+│       └── index.js
+│
+├── /admin               👈 SOLO ADMIN
+│   ├── login.html
+│   ├── dashboard.html
+│   └── admin.js
+│
+└── /uploads              👈 imágenes / videos
